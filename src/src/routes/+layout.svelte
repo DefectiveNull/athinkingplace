@@ -1,19 +1,20 @@
 <script>
 	import '../app.css';
 	import { page } from '$app/state';
+	import { resolve } from '$app/paths';
 
 	let { children } = $props();
 
 	const nav = [
-		{ href: '/', label: 'Articles' },
-		{ href: '/projects', label: 'Projects' },
-		{ href: '/about', label: 'About' }
+		{ href: resolve('/'), label: 'Articles' },
+		{ href: resolve('/projects'), label: 'Projects' },
+		{ href: resolve('/about'), label: 'About' }
 	];
 </script>
 
 <header>
 	<div class="bar">
-		<a class="site" href="/">A Thinking Place</a>
+		<a class="site" href={resolve('/')}>A Thinking Place</a>
 		<nav aria-label="Main">
 			{#each nav as item}
 				<a

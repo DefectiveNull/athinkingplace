@@ -5,7 +5,13 @@ import { defineConfig } from 'vite';
 export default defineConfig({
 	plugins: [
 		sveltekit({
-			adapter: adapter()
+			// 404.html: GitHub Pages shows it for any address that doesn't exist.
+			adapter: adapter({ fallback: '404.html' }),
+			paths: {
+				// GitHub Pages serves the site under /athinkingplace; locally it runs at /.
+				// Set by .github/workflows/deploy.yml.
+				base: process.env.BASE_PATH ?? ''
+			}
 		})
 	],
 	build: {
