@@ -14,7 +14,7 @@
 
 <style>
 	main {
-		max-width: 680px;
+		max-width: var(--page);
 		margin: 0 auto;
 		padding: 88px 24px 96px;
 	}

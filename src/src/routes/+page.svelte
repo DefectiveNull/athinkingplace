@@ -19,7 +19,7 @@
 
 <style>
 	main {
-		max-width: var(--content);
+		max-width: var(--page);
 		margin: 0 auto;
 		padding: 80px 24px 96px;
 	}

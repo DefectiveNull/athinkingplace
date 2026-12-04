@@ -42,7 +42,7 @@
 		border-top: 1px solid var(--primary);
 	}
 	.bar {
-		max-width: var(--wide);
+		max-width: var(--page);
 		margin: 0 auto;
 		padding: 28px 24px;
 		display: flex;

@@ -86,6 +86,7 @@
 		outline-offset: -3px;
 	}
 	.image {
+		position: relative;
 		display: block;
 		aspect-ratio: 21 / 9;
 		background: var(--bg);
@@ -94,6 +95,9 @@
 		aspect-ratio: 16 / 9;
 	}
 	.image img {
+		/* Out of the layout, so the photo can never stretch the 21:9 / 16:9 frame. */
+		position: absolute;
+		inset: 0;
 		display: block;
 		width: 100%;
 		height: 100%;
@@ -126,9 +130,11 @@
 		letter-spacing: -0.02em;
 	}
 	.open .title {
+		max-width: 900px;
 		font-size: 44px;
 	}
 	.summary {
+		max-width: var(--measure);
 		font-size: 18px;
 		line-height: 1.55;
 		font-weight: 300;

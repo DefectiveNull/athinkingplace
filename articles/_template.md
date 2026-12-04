@@ -3,7 +3,7 @@
 # Files starting with "_" (like this one) are never published.
 title: The post's title
 date: 2026-12-04            # YYYY-MM-DD; newest posts show first
-kind: essay                 # essay or note (just the tag shown on the post)
+category: essay             # essay or note (just the tag shown on the post)
 summary: One line shown under the title while the post is closed.
 image: images/your-image.jpg   # optional; put the file in articles/images/
 imageAlt: What the image shows, for people who can't see it.

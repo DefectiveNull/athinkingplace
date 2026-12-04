@@ -6,8 +6,8 @@
 	--text: #ffffff;
 	--font: 'Roboto', system-ui, sans-serif;
 	--mono: 'Roboto Mono', ui-monospace, monospace;
-	--content: 800px;
-	--wide: 1120px;
+	--page: 1120px; /* header, footer and page content all share this width */
+	--measure: 720px; /* longest line for reading text */
 }
 
 *,
@@ -58,6 +58,7 @@ a:hover {
 
 /* Rendered markdown */
 .prose {
+	max-width: var(--measure);
 	font-size: 19px;
 	line-height: 1.7;
 }

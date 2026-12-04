@@ -40,8 +40,8 @@ export function getPosts(folder) {
 
 		if (!data.title) throw new Error(`${file}: missing "title" in front matter`);
 		if (!data.date) throw new Error(`${file}: missing "date" in front matter`);
-		const kind = String(data.kind ?? fallback).toLowerCase();
-		if (!allowed.includes(kind)) throw new Error(`${file}: "kind" must be one of ${allowed.join(', ')}`);
+		const kind = String(data.category ?? fallback).toLowerCase();
+		if (!allowed.includes(kind)) throw new Error(`${file}: "category" must be one of ${allowed.join(', ')}`);
 
 		const words = content.trim().split(/\s+/).filter(Boolean).length;
 

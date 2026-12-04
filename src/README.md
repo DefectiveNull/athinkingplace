@@ -14,7 +14,7 @@ SvelteKit 3 + Svelte 5, built to static files. Design reference: `../design/` (t
 ## Writing a post
 
 1. Copy `../articles/_template.md` to `../articles/my-post.md`. The file name is the post's link: `/#my-post` opens it.
-2. Fill in the front matter: `title`, `date` (YYYY-MM-DD), `kind` (`essay` or `note`, the tag on the post), `summary`, optional `image` + `imageAlt`.
+2. Fill in the front matter: `title`, `date` (YYYY-MM-DD), `category` (`essay` or `note`, the tag on the post), `summary`, optional `image` + `imageAlt`.
 3. Put pictures in `../articles/images/` and refer to them as `images/name.jpg`, in the front matter or in the text.
 4. `draft: true` keeps a post out of the built site; it still shows in `npm run dev` with a Draft tag.
 
