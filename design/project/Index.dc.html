@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home feed with expanding posts</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400&amp;display=swap">
+<style>
+body{margin:0;background:#0D0212}
+a{color:#FFFFFF;text-decoration-thickness:2px;text-underline-offset:4px}a:hover{opacity:.8}
+p{margin:0}
+.ph{background-color:#6727B0;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 12px,transparent 12px 24px)}
+.card-head{all:unset;box-sizing:border-box;display:flex;flex-direction:column;width:100%;cursor:pointer}
+.card-head:focus-visible{outline:2px solid #FFFFFF;outline-offset:-2px}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #0D0212; color: #FFFFFF; font-family: 'Roboto', system-ui, sans-serif">
+<header style="border-bottom: 1px solid {{primary}}">
+<div style="max-width: 1120px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center">
+<a href="Index.dc.html" style="font-size: 21px; font-weight: 700; text-decoration: none; letter-spacing: -0.01em">A Thinking Place</a>
+<nav style="display: flex; gap: 28px; font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase">
+<a href="Index.dc.html" style="text-decoration: underline; text-decoration-color: {{highlight}}">Writing</a>
+<a href="#" style="text-decoration: none">Notes</a>
+<a href="#" style="text-decoration: none">About</a>
+</nav>
+</div>
+</header>
+
+<main style="max-width: 800px; margin: 0 auto; padding: 80px 24px 96px">
+<section style="margin-bottom: 56px">
+<h1 style="margin: 0; font-size: clamp(40px, 6vw, 64px); line-height: 1.04; font-weight: 700; letter-spacing: -0.03em">A Place to Read</h1>
+<p style="margin-top: 20px; font-size: 21px; line-height: 1.5; font-weight: 300">Philosophy needs time to understand</p>
+</section>
+
+<div style="display: flex; flex-direction: column; gap: 32px">
+<sc-for list="{{posts}}" as="post" hint-placeholder-count="5">
+<article style="background: {{primary}}; border: 1px solid {{highlight}}; border-radius: 10px; overflow: hidden">
+<button class="card-head" type="button" onClick="{{post.toggle}}" aria-expanded="{{post.open}}">
+<sc-if value="{{showImages}}" hint-placeholder-val="{{ true }}">
+<span style="position: relative; display: block; width: 100%; aspect-ratio: {{post.ratio}}; background: #22092C">
+<img src="{{post.img}}" alt="{{post.imgAlt}}" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: center">
+<sc-if value="{{cropLabels}}" hint-placeholder-val="{{ true }}">
+<span style="position: absolute; top: 12px; right: 12px; background: #0D0212; padding: 5px 9px; border-radius: 4px; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase">{{post.imgLabel}}</span>
+</sc-if>
+</span>
+</sc-if>
+<span style="display: flex; flex-direction: column; gap: 12px; padding: {{post.pad}}">
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase">
+<span style="background: {{highlight}}; padding: 4px 9px; border-radius: 4px">{{post.kind}}</span>
+<span>{{post.date}}</span>
+<span>{{post.read}}</span>
+</span>
+<span style="font-size: {{post.titleSize}}; line-height: 1.12; font-weight: 700; letter-spacing: -0.02em">{{post.title}}</span>
+<span style="font-size: 18px; line-height: 1.55; font-weight: 300">{{post.dek}}</span>
+<sc-if value="{{post.closed}}" hint-placeholder-val="{{ true }}">
+<span style="margin-top: 6px; font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: underline; text-decoration-color: {{highlight}}; text-decoration-thickness: 2px; text-underline-offset: 5px">Read the post ↓</span>
+</sc-if>
+</span>
+</button>
+
+<sc-if value="{{post.open}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 0 48px 48px; font-size: 19px; line-height: 1.7; display: flex; flex-direction: column; gap: 24px">
+<div style="height: 1px; background: {{highlight}}; margin-bottom: 8px"></div>
+<p>A blog page has one job. It has to get out of the way of a person reading. Everything else on it, the name at the top, the date, the links at the bottom, is furniture, and furniture should be noticed only when you go looking for it.</p>
+<p>So the first thing to test is the paragraph. Is the line long enough to settle into, but short enough that the eye finds the start of the next one without hunting? Around sixty to seventy-five characters is the usual answer.</p>
+<h2 style="margin: 24px 0 0; font-size: 27px; line-height: 1.25; font-weight: 500; letter-spacing: -0.015em">Second-level headings</h2>
+<p>Headings should break the page into rooms without shouting. Emphasis comes in two kinds: <em>italic</em> for a stressed word, <strong style="font-weight: 700">bold</strong> for the rare thing that must not be missed. Inline <code style="font-family: 'Roboto Mono', monospace; font-size: 0.85em; background: #0D0212; padding: 2px 6px; border-radius: 4px">code</code> sits in a quiet monospace.</p>
+<blockquote style="margin: 12px 0; padding: 4px 0 4px 26px; border-left: 4px solid {{highlight}}; font-size: 27px; line-height: 1.35; font-weight: 300">A pull quote should be a sentence worth reading twice, set large enough to pause on.</blockquote>
+<figure style="margin: 12px 0">
+<img src="/_blob/44737844e84ccb037483d596db8d97d5" alt="Crop test chart: a grid with dashed frames marking where 16:9 and 21:9 crops fall on the 3:2 original" style="display: block; width: 100%; aspect-ratio: 3 / 2; border-radius: 6px">
+<figcaption style="margin-top: 12px; font-size: 15px; line-height: 1.5; font-weight: 300">Inline image at its original 3:2. The dashed frames show what the 16:9 and 21:9 crops keep.</figcaption>
+</figure>
+<p>And then the ending, which should simply stop.</p>
+<button type="button" onClick="{{post.toggle}}" style="align-self: flex-start; margin-top: 16px; min-height: 44px; padding: 0 20px; background: #0D0212; color: #FFFFFF; border: 0; border-radius: 6px; font: 500 13px 'Roboto', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer">Close post ↑</button>
+</div>
+</sc-if>
+</article>
+</sc-for>
+</div>
+</main>
+
+<footer style="border-top: 1px solid {{primary}}">
+<div style="max-width: 1120px; margin: 0 auto; padding: 32px 24px 48px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 13px">
+<span>A Thinking Place</span>
+<span>[RSS] · [Email]</span>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"primary":{"editor":"color","default":"#220826"},"highlight":{"editor":"color","default":"#6727B0"},"showImages":{"editor":"boolean","default":true},"cropLabels":{"editor":"boolean","default":true},"previewCrop":{"editor":"enum","default":"21 / 9","options":["3 / 1","21 / 9","2 / 1","16 / 9"]},"openCrop":{"editor":"enum","default":"16 / 9","options":["21 / 9","16 / 9","3 / 2","4 / 3"]},"count":{"editor":"int","default":5,"min":1,"max":10},"$preview":{"width":1280,"height":4800}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { open: { 1: true } };
+  }
+  toggle(i) {
+    const open = Object.assign({}, this.state.open);
+    open[i] = !open[i];
+    this.setState({ open });
+  }
+  renderVals() {
+    const n = this.props.count ?? 5;
+    const previewCrop = this.props.previewCrop ?? '21 / 9';
+    const openCrop = this.props.openCrop ?? '16 / 9';
+    const kinds = ['Essay', 'Note', 'Essay', 'Note', 'Essay'];
+    const imgs = [
+      ['/_blob/42ccbaa02105758194ea1e69e824584d', 'Test image: mountains at dusk with a low sun'],
+      ['/_blob/dd0eb65866c7c4ab322b66ac4c03e6fd', 'Test image: ocean at night with the moon high in the sky'],
+      ['/_blob/a4366e99a1db31e3f699b6e86a1b6521', 'Test image: city skyline with one very tall tower'],
+      ['/_blob/8b13c14f6f7bde114fab735fa565248c', 'Test image: a lone tree on a hill'],
+      ['/_blob/44737844e84ccb037483d596db8d97d5', 'Test image: crop chart marking the 16:9 and 21:9 frames']
+    ];
+    const posts = [];
+    for (let i = 0; i < n; i++) {
+      const open = !!this.state.open[i];
+      const ratio = open ? openCrop : previewCrop;
+      posts.push({
+        open,
+        closed: !open,
+        toggle: () => this.toggle(i),
+        ratio,
+        img: imgs[i % imgs.length][0],
+        imgAlt: imgs[i % imgs.length][1],
+        imgLabel: (open ? 'Opened ' : 'Preview ') + ratio.replace(' / ', ':'),
+        pad: open ? '40px 48px 36px' : '28px 32px 32px',
+        titleSize: open ? '44px' : '30px',
+        kind: kinds[i % kinds.length],
+        date: '[Date]',
+        read: '[X] min read',
+        title: i === 0 ? 'A page for testing how writing sits' : '[Post title ' + (i + 1) + ']',
+        dek: '[A one-line summary of the post, long enough to see how it wraps under the title.]'
+      });
+    }
+    return {
+      posts,
+      showImages: this.props.showImages ?? true,
+      cropLabels: this.props.cropLabels ?? true,
+      primary: this.props.primary ?? '#220826',
+      highlight: this.props.highlight ?? '#6727B0'
+    };
+  }
+}
+</script>
+</body>
+</html>

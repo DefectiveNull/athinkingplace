@@ -1,0 +1,12 @@
+# Dependencies and build output (site lives in src/)
+node_modules/
+src/.svelte-kit/
+src/build/
+.vercel/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.log

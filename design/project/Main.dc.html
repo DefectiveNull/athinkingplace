@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Article page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400&amp;display=swap">
+<style>
+body{margin:0;background:#0D0212}
+a{color:#FFFFFF;text-decoration-thickness:2px;text-underline-offset:4px}a:hover{opacity:.8}
+p{margin:0}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #0D0212; color: #FFFFFF; font-family: 'Roboto', system-ui, sans-serif">
+<header style="border-bottom: 1px solid {{primary}}">
+<div style="max-width: 1120px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center">
+<a href="Index.dc.html" style="font-size: 21px; font-weight: 700; text-decoration: none; letter-spacing: -0.01em">A Thinking Place</a>
+<nav style="display: flex; gap: 28px; font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase">
+<a href="Index.dc.html" style="text-decoration: none">Writing</a>
+<a href="#" style="text-decoration: none">Notes</a>
+<a href="#" style="text-decoration: none">About</a>
+</nav>
+</div>
+</header>
+
+<article style="max-width: {{measure}}px; margin: 0 auto; padding: 88px 24px 64px">
+<div style="font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px">
+<span style="background: {{highlight}}; padding: 5px 10px; border-radius: 4px">Essay</span><span>Dec 3, 2026</span><span>6 min read</span>
+</div>
+<h1 style="margin: 24px 0 0; font-size: clamp(38px, 6vw, 56px); line-height: 1.08; font-weight: 700; letter-spacing: -0.025em">A page for testing how writing sits</h1>
+<p style="margin-top: 20px; font-size: 22px; line-height: 1.45; font-weight: 300">This text exists so the layout can be judged with something real in it: headings, quotes, a figure, notes in the margin of an argument.</p>
+
+<div style="margin-top: 56px; font-size: 19px; line-height: 1.7; display: flex; flex-direction: column; gap: 24px">
+<p>A blog page has one job. It has to get out of the way of a person reading. Everything else on it, the name at the top, the date, the links at the bottom, is furniture, and furniture should be noticed only when you go looking for it.</p>
+<p>So the first thing to test is the paragraph. Is the line long enough to settle into, but short enough that the eye finds the start of the next one without hunting? Around sixty to seventy-five characters is the usual answer. The <a href="#" style="text-decoration-color: {{highlight}}">measure tweak</a> on this artboard lets you try narrower and wider columns.</p>
+
+<h2 style="margin: 28px 0 0; font-size: 28px; line-height: 1.25; font-weight: 500; letter-spacing: -0.015em">Second-level headings</h2>
+<p>Headings should break the page into rooms without shouting. They share the body's typeface here, a little larger and a little heavier, with more space above than below so they belong to what follows.</p>
+<p>Emphasis comes in two kinds. <em>Italic</em> for a stressed word, <strong style="font-weight: 700">bold</strong> for the rare thing that must not be missed. Inline <code style="font-family: 'Roboto Mono', monospace; font-size: 0.85em; background: {{primary}}; padding: 2px 6px; border-radius: 4px">code</code> sits in a quiet monospace.</p>
+
+<blockquote style="margin: 16px 0; padding: 4px 0 4px 28px; border-left: 4px solid {{highlight}}; font-size: 28px; line-height: 1.35; font-weight: 300">A pull quote should be a sentence worth reading twice, set large enough to pause on.</blockquote>
+
+<p>Lists, for when an idea really is a list:</p>
+<ul style="margin: -8px 0 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 10px">
+<li>One thought per line, kept short.</li>
+<li>Indented enough to read as a group.</li>
+<li>Spaced so long items still breathe.</li>
+</ul>
+
+<figure style="margin: 24px 0">
+<div style="aspect-ratio: 3 / 2; background: {{primary}}; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em">[Image]</div>
+<figcaption style="margin-top: 12px; font-size: 15px; line-height: 1.5; font-weight: 300">A caption, set smaller, says what the picture shows and where it came from.</figcaption>
+</figure>
+
+<h3 style="margin: 16px 0 0; font-size: 21px; line-height: 1.3; font-weight: 700">Third-level headings</h3>
+<p>The smallest heading is barely more than a bold line. Use it rarely. If an essay needs three levels of structure, it may want to be two essays.</p>
+<p>And then the ending, which should simply stop.</p>
+</div>
+
+<div style="margin-top: 72px; display: flex; flex-wrap: wrap; gap: 16px">
+<a href="#" style="flex: 1 1 240px; text-decoration: none; display: flex; flex-direction: column; gap: 8px; padding: 20px 22px; background: {{primary}}; border-radius: 6px">
+<span style="font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase">← Previous</span>
+<span style="font-size: 18px; line-height: 1.35; font-weight: 500">[Previous post title]</span>
+</a>
+<a href="#" style="flex: 1 1 240px; text-decoration: none; display: flex; flex-direction: column; gap: 8px; text-align: right; padding: 20px 22px; background: {{primary}}; border-radius: 6px">
+<span style="font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase">Next →</span>
+<span style="font-size: 18px; line-height: 1.35; font-weight: 500">[Next post title]</span>
+</a>
+</div>
+</article>
+
+<footer style="border-top: 1px solid {{primary}}">
+<div style="max-width: 1120px; margin: 0 auto; padding: 32px 24px 48px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 13px">
+<span>A Thinking Place</span>
+<span>[RSS] · [Email]</span>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"primary":{"editor":"color","default":"#220826"},"highlight":{"editor":"color","default":"#6727B0"},"measure":{"editor":"range","default":680,"min":520,"max":860,"step":20,"unit":"px"},"$preview":{"width":1280,"height":2400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      primary: this.props.primary ?? '#220826',
+      highlight: this.props.highlight ?? '#6727B0',
+      measure: this.props.measure ?? 680
+    };
+  }
+}
+</script>
+</body>
+</html>

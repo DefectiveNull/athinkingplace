@@ -1,0 +1,27 @@
+{
+  "name": "athinkingplace",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "imports": {
+    "#lib/*": "./src/lib/*"
+  },
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "serve": "serve build",
+    "test": "vite build && serve build"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-static": "^4.0.1",
+    "@sveltejs/kit": "^3.4.1",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "serve": "^14.2.8",
+    "svelte": "^5.60.1",
+    "vite": "^8.4.1"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "marked": "^18.4.0"
+  }
+}
